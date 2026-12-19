@@ -15,12 +15,12 @@ and merged on its own.
 - [x] Dish details screen
 
 ## Phase 3 — Book a table
-- [ ] Classes `Customer`, `Table`, `Booking` and `BookingService` from the class diagram
-- [ ] Mock tables, and bookings that already fill some tables on Friday evening
-- [ ] Book a table screen: day, time and number of guests (`chooseSlot`)
-- [ ] `findFreeTable` asks every table `isFree(date, time)`: show the free table,
+- [x] Classes `Customer`, `Table`, `Booking` and `BookingService` from the class diagram
+- [x] Mock tables, and bookings that already fill some tables on Friday evening
+- [x] Book a table screen: day, time and number of guests (`chooseSlot`)
+- [x] `findFreeTable` asks every table `isFree(date, time)`: show the free table,
       or "no free table" with other times to choose (the `alt` frame)
-- [ ] Name and phone of the guest
+- [x] Name and phone of the guest
 
 ## Phase 4 — Pre-order
 - [ ] Classes `PreOrder` and `OrderItem`, with `total()` and `cookingStartTime()`
