@@ -32,8 +32,8 @@ and merged on its own.
 - [x] Booking confirmed screen
 
 ## Phase 5 — My Bookings
-- [ ] My bookings screen: code, status, table, day and time, dishes and total
-- [ ] Cancel a booking: the status becomes cancelled and the table is free again
+- [x] My bookings screen: code, status, table, day and time, dishes and total
+- [x] Cancel a booking: the status becomes cancelled and the table is free again
 
 Later (not planned yet): online payment, reviews, loyalty points, saving bookings
 on the phone, a kitchen screen.

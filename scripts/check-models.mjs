@@ -74,4 +74,10 @@ assert.equal(guest.bookings[1].preOrder, null);
 assert.equal(service.kitchen.tickets.length, 1);
 assert.notEqual(guest.bookings[0].code, guest.bookings[1].code);
 
+// Cancel: the table is free again and the kitchen drops the ticket.
+service.cancelBooking(booking);
+assert.equal(booking.status, 'cancelled');
+assert.equal(booking.table.isFree(day, '21:00'), true);
+assert.equal(service.kitchen.tickets.length, 0);
+
 console.log('All model checks passed');
