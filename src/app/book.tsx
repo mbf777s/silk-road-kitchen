@@ -10,18 +10,14 @@ import { dayLabel, nextDays, startOf, timeSlots, toMinutes } from '@/models/time
 import { colors, radius } from '@/theme/colors';
 
 export default function BookTableScreen() {
-  const { service, draft, setDraft } = useBooking();
+  const { service, draft, setDraft, draftTable: table, draftReady: canContinue } = useBooking();
   const now = new Date();
   const days = nextDays(now);
   const isPast = (day: string, time: string) => startOf(day, time) <= now;
   const notPast = (time: string) => !isPast(draft.date, time);
 
-  // chooseSlot(date, time, guests) -> findFreeTable(date, time, guests), as in the sequence diagram
-  const table = draft.time ? service.findFreeTable(draft.date, draft.time, draft.guests) : null;
   // The 4 free times closest to the one the guest wanted.
   const otherTimes = draft.time && !table ? closest(service.suggestTimes(draft.date, draft.guests, notPast), draft.time, 4) : [];
-  const phoneOk = draft.phone.replace(/\D/g, '').length >= 9;
-  const canContinue = table !== null && draft.name.trim().length > 0 && phoneOk;
 
   const chooseDay = (day: string) =>
     setDraft({ date: day, time: draft.time && !isPast(day, draft.time) ? draft.time : null });
@@ -111,7 +107,7 @@ export default function BookTableScreen() {
           autoComplete="tel"
         />
 
-        <PrimaryButton title="Continue to pre-order" disabled={!canContinue} onPress={() => router.push('/preorder')} />
+        <PrimaryButton title="Continue to pre-order" disabled={!canContinue} onPress={() => router.dismissTo('/preorder')} />
       </ScrollView>
     </SafeAreaView>
   );

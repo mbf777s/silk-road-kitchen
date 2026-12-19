@@ -1,14 +1,27 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BackButton from '@/components/BackButton';
+import PrimaryButton from '@/components/PrimaryButton';
+import Stepper from '@/components/Stepper';
+import { useBooking } from '@/context/booking-context';
 import { menu } from '@/data/menu';
 import { formatUZS } from '@/models/menu-item';
 import { colors, radius } from '@/theme/colors';
 
 export default function DishDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { addToCart } = useBooking();
+  const [quantity, setQuantity] = useState(1);
   const item = menu.find((m) => m.id === id);
+
+  const add = () => {
+    if (!item) return;
+    addToCart(item, quantity); // one dish of the "loop [for each dish]" in the sequence diagram
+    if (router.canGoBack()) router.back();
+    else router.navigate('/menu');
+  };
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -38,6 +51,13 @@ export default function DishDetailsScreen() {
               </View>
               <Text style={styles.description}>{item.description}</Text>
             </View>
+
+            <View style={styles.quantityRow}>
+              <Text style={styles.quantityLabel}>Quantity</Text>
+              <Stepper value={quantity} onChange={setQuantity} min={1} max={20} label={item.name} />
+            </View>
+
+            <PrimaryButton title={`Add to pre-order · ${formatUZS(item.price * quantity)}`} onPress={add} />
           </>
         )}
       </ScrollView>
@@ -64,4 +84,15 @@ const styles = StyleSheet.create({
   },
   badgeText: { fontSize: 16, fontWeight: '700', color: colors.accent },
   description: { fontSize: 17, lineHeight: 25, color: colors.text },
+  quantityRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: colors.surface,
+    borderRadius: radius,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: 16,
+  },
+  quantityLabel: { fontSize: 18, fontWeight: '700', color: colors.text },
 });
