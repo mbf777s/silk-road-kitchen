@@ -39,5 +39,7 @@ The sequence diagram adds two services:
 ## What we are not using
 - No backend server or database in the first version
 - No state library (Redux, Zustand): one React Context is enough
+- No React Compiler (on in the Expo template): it caches results and misses changes inside
+  our class objects, such as a booking that was cancelled
 - No UI kit: our own small components (`PrimaryButton`, `Stepper`, `DishCard`)
 - No npm packages beyond the Expo template without asking first

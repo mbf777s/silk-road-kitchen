@@ -26,4 +26,9 @@ export class Kitchen {
       dishes: preOrder.items.map((i) => ({ name: i.menuItem.name, quantity: i.quantity })),
     });
   }
+
+  // A cancelled booking: the chef must not cook it.
+  remove(code: string): void {
+    this.tickets = this.tickets.filter((t) => t.code !== code);
+  }
 }

@@ -60,4 +60,9 @@ export class BookingService {
     this.kitchen.receive(booking);
     return booking.code;
   }
+
+  cancelBooking(booking: Booking): void {
+    booking.cancel(); // the table is free again: isFree() skips cancelled bookings
+    this.kitchen.remove(booking.code);
+  }
 }
