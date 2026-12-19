@@ -23,13 +23,13 @@ and merged on its own.
 - [x] Name and phone of the guest
 
 ## Phase 4 — Pre-order
-- [ ] Classes `PreOrder` and `OrderItem`, with `total()` and `cookingStartTime()`
-- [ ] Add dishes one by one from the menu and the dish details (the `loop` frame)
-- [ ] Pre-order screen: dishes, quantities, total in UZS, kitchen start time
-- [ ] Pre-orders close 2 hours before the booking (Malika's rule)
-- [ ] Confirm: `BookingService` creates the booking and the pre-order, sends them to
+- [x] Classes `PreOrder` and `OrderItem`, with `total()` and `cookingStartTime()`
+- [x] Add dishes one by one from the menu and the dish details (the `loop` frame)
+- [x] Pre-order screen: dishes, quantities, total in UZS, kitchen start time
+- [x] Pre-orders close 2 hours before the booking (Malika's rule)
+- [x] Confirm: `BookingService` creates the booking and the pre-order, sends them to
       the `Kitchen` and returns a confirmation code
-- [ ] Booking confirmed screen
+- [x] Booking confirmed screen
 
 ## Phase 5 — My Bookings
 - [ ] My bookings screen: code, status, table, day and time, dishes and total

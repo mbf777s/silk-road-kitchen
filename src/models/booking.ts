@@ -1,4 +1,5 @@
 // Customer, Table and Booking from the class diagram in docs/uml.
+import type { PreOrder } from './order.ts';
 
 export type BookingStatus = 'requested' | 'confirmed' | 'cancelled';
 
@@ -38,6 +39,7 @@ export class Booking {
   time: string;
   guests: number;
   status: BookingStatus = 'requested';
+  preOrder: PreOrder | null = null; // at most one; it cannot exist without this booking
 
   constructor(code: string, customer: Customer, table: Table, date: string, time: string, guests: number) {
     this.code = code;
