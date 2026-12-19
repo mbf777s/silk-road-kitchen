@@ -15,12 +15,25 @@ and merged on its own.
 - [ ] Dish details screen
 
 ## Phase 3 — Book a table
-- [ ] TODO: use your wireframes and the sequence diagram
+- [ ] Classes `Customer`, `Table`, `Booking` and `BookingService` from the class diagram
+- [ ] Mock tables, and bookings that already fill some tables on Friday evening
+- [ ] Book a table screen: day, time and number of guests (`chooseSlot`)
+- [ ] `findFreeTable` asks every table `isFree(date, time)`: show the free table,
+      or "no free table" with other times to choose (the `alt` frame)
+- [ ] Name and phone of the guest
 
 ## Phase 4 — Pre-order
-- [ ] TODO
+- [ ] Classes `PreOrder` and `OrderItem`, with `total()` and `cookingStartTime()`
+- [ ] Add dishes one by one from the menu and the dish details (the `loop` frame)
+- [ ] Pre-order screen: dishes, quantities, total in UZS, kitchen start time
+- [ ] Pre-orders close 2 hours before the booking (Malika's rule)
+- [ ] Confirm: `BookingService` creates the booking and the pre-order, sends them to
+      the `Kitchen` and returns a confirmation code
+- [ ] Booking confirmed screen
 
 ## Phase 5 — My Bookings
-- [ ] TODO
+- [ ] My bookings screen: code, status, table, day and time, dishes and total
+- [ ] Cancel a booking: the status becomes cancelled and the table is free again
 
-Later (not planned yet): online payment, reviews, loyalty points.
+Later (not planned yet): online payment, reviews, loyalty points, saving bookings
+on the phone, a kitchen screen.
